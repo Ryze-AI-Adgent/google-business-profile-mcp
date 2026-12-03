@@ -1,0 +1,27 @@
+{
+  "title": "Check business listing fields",
+  "mode": "Local CSV / synthetic location and owner-confirmed data",
+  "command": "python -B skills/gbp-audit/scripts/listing_check.py examples/data/sample-listing.csv",
+  "result": [
+    [
+      "green",
+      "2 locations / 21 fields compared"
+    ],
+    [
+      "amber",
+      "4 listing differences"
+    ],
+    [
+      "text",
+      "15 fields await owner confirmation"
+    ],
+    [
+      "text",
+      "Example: Oak Street / booking link"
+    ]
+  ],
+  "exit_code": 0,
+  "footer": "Selected fields from the actual output of the synthetic fixture.",
+  "alt": "The listing CSV reveals four discrepancies across two locations and 15 unconfirmed fields.",
+  "capture_source_commit": "bba08b4746302d3ccad4aa9f4ac56b7f87c94b29"
+}

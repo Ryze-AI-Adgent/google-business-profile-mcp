@@ -1,0 +1,28 @@
+{
+  "name": "google-business-profile-skills",
+  "displayName": "Local SEO and Google Business Profile skills by Ryze AI",
+  "version": "1.2.0",
+  "description": "Google Business Profile skills for Claude by Ryze AI. Audit listings, draft review replies, compare Google Maps results, and check local SEO and AI visibility.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-business-profile-mcp&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-business-profile-mcp&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-google-business-profile-mcp",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "local-seo",
+    "google-business-profile",
+    "google-maps",
+    "claude-skills",
+    "claude-code",
+    "gbp-audit",
+    "review-replies",
+    "local-pack",
+    "localbusiness-schema",
+    "ai-visibility",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

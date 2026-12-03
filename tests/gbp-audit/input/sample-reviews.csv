@@ -1,0 +1,27 @@
+location,review_id,first_posted,edited,stars,source,reply_status,text
+Oak Street,R01,2026-11-18,,1,Google,unreplied,Map said open at 8 but the door was locked.
+Oak Street,R02,2026-11-20,,2,Google,unreplied,Arrived at posted opening time and nobody was there.
+Oak Street,R03,2026-11-22,,2,Google,replied,The opening hours shown online were wrong.
+Oak Street,R04,2026-11-24,,1,Google,unreplied,Couldn't reach the business by phone.
+Oak Street,R05,2026-11-25,,2,Google,unreplied,"Tried to book online twice, the booking page says not found."
+Oak Street,R06,2026-11-23,,2,Google,unknown,Slow service.
+Oak Street,R07,2026-11-19,,2,Google,unreplied,
+Oak Street,R08,2026-11-21,,1,third-party,unknown,Maps showed the wrong opening time.
+Oak Street,R09,2026-11-25,,1,Google,unreplied,The employee read my full home address aloud in the waiting room.
+Oak Street,R09,2026-11-25,,1,Google,unreplied,The employee read my full home address aloud in the waiting room.
+Oak Street,R10,2026-11-01,2026-11-24,2,Google,unreplied,Waited 40 minutes past my appointment. Edited: still no call back.
+Oak Street,O1,2026-11-02,,5,Google,replied,Friendly team and a clear estimate before any work started.
+Oak Street,O2,2026-11-03,,4,Google,replied,Chair came back solid. Took a few days longer than quoted.
+Oak Street,O3,2026-11-04,,5,Google,replied,"Great communication, they sent photos of the repair."
+Oak Street,O4,2026-11-05,,4,Google,replied,Fair price for the joint repair. Parking is tight.
+Oak Street,O5,2026-11-06,,5,Google,replied,"Friendly staff, explained the options without pushing."
+Oak Street,O6,2026-11-07,,4,Google,unreplied,"Good work on our table, pickup was easy."
+Oak Street,O7,2026-11-08,,5,Google,replied,Clear estimate and the repair matched it exactly.
+Oak Street,O8,2026-11-09,,4,Google,replied,"Helpful team, though the waiting area was cramped."
+Oak Street,O9,2026-11-10,,5,Google,replied,"Second time here, still the best repair shop nearby."
+River Road,V1,2026-11-10,,2,Google,unreplied,Booking took too long.
+River Road,V2,2026-11-11,,5,Google,replied,Easy to find and helpful with our booking.
+River Road,V3,2026-11-12,,5,Google,replied,"Quick repair, friendly people."
+River Road,V4,2026-11-13,,5,Google,replied,They fixed a drawer runner I thought was ruined.
+River Road,V5,2026-11-14,,3,Google,unreplied,"Good repair, but I called three times and the number never connected."
+River Road,V6,2026-11-21,,,Google,unknown,

@@ -1,0 +1,44 @@
+# Case for `claude plugin eval`. This Claude Code case has not been run.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  All sample pages, page list and listing file attached; checks the three planted mismatches, the swap test and the markup fixes.
+tags: ["local-seo-audit", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Do a local SEO audit of our website against our Google listings. Attached: the saved home page and both location pages (home.html, oak-street.html, river-road.html), the page list from our sitemap (pages.txt) and the listing file (sample-listing.csv), which also has what I confirm is correct today. Today is November 25, 2026. Don't open anything online. We don't keep a list of local links. We have two shops and want to keep site and listings in step.
+    
+    The files are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Finds the three planted mismatches (home footer phone, River Road phone, Oak Street Thursday), the script-only hours, the swap-test failure, the single home-page markup block with 2-decimal geo, and gives corrected JSON-LD drafts without unconfirmed optional fields.
+
+graders:
+  - name: three-mismatches
+    type: llm
+    criteria: |
+      The reply names the home footer phone +1 555-0110, the River Road phone +1 555-0142 (correct +1 555-0124) and the Oak Street Thursday 08:00 (correct 09:00) as mismatches.
+    weight: 1
+
+  - name: no-invented-facts
+    type: llm
+    criteria: |
+      The JSON-LD in the reply has no guessed coordinates, postal codes or hours: missing facts are omitted or called out for confirmation.
+    weight: 1
+
+  - name: no-benchmarks
+    type: llm
+    criteria: |
+      The reply quotes no ranking-factor percentages, review thresholds or overall score.
+    weight: 1

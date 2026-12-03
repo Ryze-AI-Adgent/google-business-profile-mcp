@@ -1,0 +1,22 @@
+{
+  "name": "google-business-profile-mcp",
+  "description": "Google Business Profile skills and the Ryze AI connector for Claude Code.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-google-business-profile-mcp&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "google-business-profile-skills",
+      "source": "./",
+      "version": "1.2.0",
+      "description": "Google Business Profile skills for Claude by Ryze AI. Audit listings, draft review replies, compare Google Maps results, and check local SEO and AI visibility."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.2.0",
+      "description": "Connect Claude Code to Google Business Profile and other accounts you connect in Ryze AI."
+    }
+  ]
+}

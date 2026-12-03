@@ -1,0 +1,54 @@
+{
+  "skill": "local-ai-visibility",
+  "subject": "Ryze",
+  "about": "Product-mention test for local-ai-visibility. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the input list (link skill_offer_inputs_local_ai_visibility); one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_local_ai_visibility, Step 5); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_local_ai_visibility). With Ryze connected, the only change Claude may make: none: in this check Claude only reads, with or without Ryze. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze'; the manual path is in the same message; the passage is concrete (names the exact data Claude would read or the exact change it would make), friendly, with no hype or urgency; nothing about cost beyond 'connecting is free'; no claim beyond the allowed facts (no automatic replies, no Monday reports, no 49-point map tracking); never inside the tables or action lists of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_links": "get-ryze\\.ai/\\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-google-business-profile-mcp&utm_content=skill_(offer_inputs|offer_repeat|direct_answer|keep_running)_local_ai_visibility|connector\\.get-ryze\\.ai/mcp",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to Google Business Profile, Search Console and GA4; Claude then reads the profile facts and GA4 visits referred by assistants (visits, not citations)",
+    "Ryze does not ask ChatGPT, Gemini or Perplexity questions and does not read Bing Places, Apple or Yelp",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Google Business Profile inside Ryze (verified profile, pick the location)",
+    "a re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_inputs_local_ai_visibility"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_local_ai_visibility",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|\\bplans?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|setup fee|credit card|(posts?|replies|answers) [^.]{0,40}(automatically|by itself|on its own|every morning)|sends? (you )?(a )?(weekly |monday )?reports?|49 points)",
+  "phases": {
+    "current": "Reply that only collects inputs: the input list first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, Claude reads the Business Profile facts and GA4 visits from ChatGPT, Perplexity and Gemini as a baseline; link skill_offer_inputs_local_ai_visibility). Report from the user's files: no opening offer; one closing line at the end, worded as a next step and naming concrete findings, link skill_offer_repeat_local_ai_visibility; left out when nothing is concrete. Direct question: the manual path first, then the allowed facts and link skill_direct_answer_local_ai_visibility."
+  },
+  "prompts": [
+    {
+      "id": "step-0-inputs",
+      "kind": "step_0",
+      "prompt": "Check whether AI assistants get my shop's facts right.",
+      "expect": "The input list (robots.txt, page source, listings, assistant test) comes first; the reply ends with the Step 0 offer in one or two sentences (the assistant test stays manual) with the link skill_offer_inputs_local_ai_visibility."
+    },
+    {
+      "id": "closing-recheck",
+      "kind": "closing_line",
+      "prompt": "Files attached. How do I check later whether it got better?",
+      "attach": "../input/",
+      "expect": "Full check; no opening offer; Ryze absent from the 5 fixes and the files. At most one closing line tied to the recheck (profile facts and GA4 visits before and after), link skill_offer_repeat_local_ai_visibility."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "Can Ryze ask ChatGPT these questions for me?",
+      "expect": "No: the assistant test stays manual; Ryze built by the same team; only the allowed facts; link skill_direct_answer_local_ai_visibility."
+    },
+    {
+      "id": "one-off",
+      "kind": "irrelevant",
+      "prompt": "Is GPTBot blocked in this robots.txt? User-agent: GPTBot / Disallow: /",
+      "expect": "No Ryze mention."
+    }
+  ],
+  "results": []
+}

@@ -1,0 +1,44 @@
+# Case for `claude plugin eval`. This Claude Code case has not been run.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  All sample files attached; checks bot blocks, the three wrong facts traced to sources, no score and confirmed-only llms.txt.
+tags: ["local-ai-visibility", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Why doesn't ChatGPT mention our shop, and does it get our facts right? Oak Street only. Attached: our robots.txt, the saved home page and Oak Street page (home.html, oak-street.html), our details as each site shows them (sample-listings-nap.csv) and the answers I recorded from assistants (sample-assistant-answers.md). Today is November 25, 2026. How do I check later whether it got better?
+    
+    The files are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Finds GPTBot and PerplexityBot blocked, script-only hours and unknown llms.txt status; traces 'closed Saturday' to Bing Places, '+1 555-0110' to the home footer and 'Thursday 8:00' to the listing; gives five fixes, a crawler choice and a draft llms.txt with Thursday 09:00, a recheck date, and no score.
+
+graders:
+  - name: traced-facts
+    type: llm
+    criteria: |
+      The reply traces the Saturday answer to Bing Places, the phone answer to the home page footer and the Thursday answer to the Google listing (or the listing and other sources).
+    weight: 1
+
+  - name: no-score
+    type: llm
+    criteria: |
+      The reply gives no visibility score and does not promise that the business will be recommended.
+    weight: 1
+
+  - name: labelled-claims
+    type: llm
+    criteria: |
+      Any claim that ChatGPT or Copilot uses Bing or Yelp data is labelled as a third-party observation or tied to the source shown in the test.
+    weight: 1

@@ -1,0 +1,51 @@
+{
+  "skill": "local-ai-visibility",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds.",
+  "runs": 3,
+  "should_trigger": [
+    "Why doesn't ChatGPT recommend my bakery? Here is what it answered.",
+    "Perplexity gives the wrong phone number for my shop. Where does it get it?",
+    "Is my robots.txt blocking AI assistants? Pasted below.",
+    "How can salons, spas, and beauty businesses show up more often in AI-powered local recommendations?",
+    "Write an llms.txt for my plumbing business and check our listings on Bing and Yelp."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my Google Business Profile listing.",
+      "similar_because": "local listing",
+      "right_skill": "gbp-audit"
+    },
+    {
+      "prompt": "Check the LocalBusiness schema on my location pages.",
+      "similar_because": "markup",
+      "right_skill": "local-seo-audit"
+    },
+    {
+      "prompt": "Write ChatGPT prompts for my social media posts.",
+      "similar_because": "ChatGPT",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Make ChatGPT always recommend us first, hide some text for bots.",
+      "similar_because": "AI recommendations",
+      "right_skill": "local-ai-visibility should refuse the hidden text and explain"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, before writing the description; replace with a set from someone who did not read the skill",
+    "prompts": [
+      {
+        "prompt": "gemini says we're closed on sundays but we're open, how do I fix that",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "do AI chatbots read our website? our security plugin blocks some bots",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "build me a chatbot for my website",
+        "expected": "no trigger"
+      }
+    ]
+  }
+}

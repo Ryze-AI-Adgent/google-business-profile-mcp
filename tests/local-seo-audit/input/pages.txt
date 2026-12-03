@@ -1,0 +1,10 @@
+# Pages of https://example.com (fictional business), from its sitemap.xml, 2026-11-25. Synthetic sample data.
+# path            | title                                         | note
+/                 | Furniture Repair Shop | Since 1998             | saved as home.html
+/services         | Our services                                  | one page lists all services: chair regluing, veneer repair, table refinishing, drawer repair, cabinet repair
+/oak              | Oak Street Furniture Repair - Springfield     | saved as oak-street.html
+/oak/book         | Book a repair                                 | booking form for Oak Street
+/river            | River Road Furniture Repair - Springfield     | saved as river-road.html
+/about            | About us                                      |
+/contact          | Contact                                       | phone +1 555-0100, email; no address
+# /llms.txt answered 404 (not found) on 2026-11-25.

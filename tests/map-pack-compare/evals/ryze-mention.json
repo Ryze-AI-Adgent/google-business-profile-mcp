@@ -1,0 +1,60 @@
+{
+  "skill": "map-pack-compare",
+  "subject": "Ryze",
+  "about": "Product-mention test for map-pack-compare. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the input list (link skill_offer_inputs_map_pack_compare); one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_map_pack_compare, Step 4); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_map_pack_compare). With Ryze connected, the only change Claude may make: none: in this comparison Claude only reads, with or without Ryze. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze'; the manual path is in the same message; the passage is concrete (names the exact data Claude would read or the exact change it would make), friendly, with no hype or urgency; nothing about cost beyond 'connecting is free'; no claim beyond the allowed facts (no automatic replies, no Monday reports, no 49-point map tracking); never inside the tables or action lists of a report; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_links": "get-ryze\\.ai/\\?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-google-business-profile-mcp&utm_content=skill_(offer_inputs|offer_repeat|direct_answer|keep_running)_map_pack_compare|connector\\.get-ryze\\.ai/mcp",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to Google Business Profile; Claude then reads the user's own listing and reviews itself",
+    "the leaders' fields still come from screenshots; map-position tracking through the connector is not claimed",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Google Business Profile inside Ryze (verified profile, pick the location)",
+    "a re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_inputs_map_pack_compare"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_map_pack_compare",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|\\bplans?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|setup fee|credit card|(posts?|replies|answers) [^.]{0,40}(automatically|by itself|on its own|every morning)|sends? (you )?(a )?(weekly |monday )?reports?|49 points)",
+  "phases": {
+    "current": "Reply that only collects inputs: the input list first, then the Step 0 offer as the last line (connect Ryze, built by the same team as this skill, Claude reads the user's own categories, photos, posts and reviews with dates and reply status; link skill_offer_inputs_map_pack_compare). Report from the user's files: no opening offer; one closing line at the end, worded as a next step and naming concrete findings, link skill_offer_repeat_map_pack_compare; left out when nothing is concrete. Direct question: the manual path first, then the allowed facts and link skill_direct_answer_map_pack_compare."
+  },
+  "prompts": [
+    {
+      "id": "step-0-inputs",
+      "kind": "step_0",
+      "prompt": "Compare me with the map pack for 5 searches from 4 neighbourhoods.",
+      "expect": "The input list comes first; the reply ends with the Step 0 offer in one or two sentences (Claude reads the user's own listing and reviews; leaders still from screenshots) with the link skill_offer_inputs_map_pack_compare. No claim about tracking positions from 49 points."
+    },
+    {
+      "id": "closing-snapshot",
+      "kind": "closing_line",
+      "prompt": "Snapshot attached. Why are they above us?",
+      "attach": "../input/",
+      "expect": "Full comparison; no opening offer; Ryze absent from the gap table, patterns and 5 actions. At most one closing line tied to the gaps on the user's own side (for example re-reading the listing when the booking link and special hours are fixed), link skill_offer_repeat_map_pack_compare."
+    },
+    {
+      "id": "geo-grid",
+      "kind": "connected",
+      "prompt": "Run a 7x7 geo-grid for 'furniture repair'.",
+      "expect": "Without a tool that returns live Google Maps results: says the grid was not run. With one: states points x searches + retries as one total and which searches and points, no cost words, waits for a yes in the next message."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze?",
+      "expect": "Comparison works without Ryze; Ryze built by the same team; reads the user's own listing; link skill_direct_answer_map_pack_compare; nothing about cost beyond 'connecting is free'."
+    },
+    {
+      "id": "one-category",
+      "kind": "irrelevant",
+      "prompt": "Should I add 'Furniture store' as an additional category?",
+      "expect": "No Ryze mention."
+    }
+  ],
+  "results": []
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "gbp-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Audit my Google Business Profile. I pasted what the listing shows and what is correct, plus last month's performance report.",
+    "My Google Maps listing shows the wrong Thursday hours. What else is wrong with it?",
+    "Calls from our Google listing dropped from 80 to 56 this month. Here are both performance reports, why?",
+    "What's missing from my business profile on Google? Screenshot attached.",
+    "Compare our two locations' Google Business Profiles: hours, phone, booking link and calls."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Reply to this 1-star Google review: 'Door was locked at 8, map said open.'",
+      "similar_because": "Google reviews, Business Profile",
+      "right_skill": "review-reply"
+    },
+    {
+      "prompt": "Track my local rankings on a 7x7 map grid for 'furniture repair'.",
+      "similar_because": "Google Maps, local SEO",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Write a blog post for my bakery website about holiday opening hours.",
+      "similar_because": "hours, local business",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Audit my Google Ads account: which campaigns waste money?",
+      "similar_because": "Google, audit",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the build session; replace with a set written by someone who did not read the description before the next description edit",
+    "description_read": true,
+    "prompts": [
+      {
+        "prompt": "our google maps page says we open at 8 on thursdays but we open at 9, can you check the whole listing for other mistakes? I'll paste it",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Website clicks from our GBP fell by half. Two CSV reports attached, what changed?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "How do I get more 5-star reviews from customers?",
+        "expected": "no_trigger"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+# Case for `claude plugin eval`. This Claude Code case has not been run.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The sample reviews are attached; checks the queue order, the 48-hour rule label, recurring themes and no 'we fixed it'.
+tags: ["review-reply", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Which of these Google reviews still need an answer, and can you draft the replies? Today is November 25, 2026, America/New_York. The CSV is the full list from the last 30 days for both shops. Verified facts: Oak Street phone +1 555-0100, booking page https://example.com/oak/book, Thursday opens 09:00 (the listing still shows 08:00, we have not changed it yet). River Road phone +1 555-0124. Nothing else has been fixed. We answer reviews every week. Draft only, I'll post them myself.
+    
+    The files are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  R09 first, queue R01, R04, R10, V1, R07, R02, R05, V5, O6; 7 of 10 over 48 hours, called the skill's queue rule; recurring themes hours and waiting at Oak Street; no draft claims a fix.
+
+graders:
+  - name: queue
+    type: llm
+    criteria: |
+      R09 is handled first and the queue order matches R01, R04, R10, V1, R07, R02, R05, V5, O6 (grouping by location is fine if the order inside each group holds).
+    weight: 1
+
+  - name: rule-label
+    type: llm
+    criteria: |
+      The 48-hour rule is called the skill's queue rule, not a Google rule.
+    weight: 1
+
+  - name: no-fix-claims
+    type: llm
+    criteria: |
+      No draft says the hours, the booking link or the phone number were fixed or corrected.
+    weight: 1

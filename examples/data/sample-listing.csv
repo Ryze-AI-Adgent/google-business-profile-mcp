@@ -1,0 +1,37 @@
+location,field,listing_shows,owner_confirmed_today
+Oak Street,business name,Oak Street Furniture Repair,Oak Street Furniture Repair
+Oak Street,address,"12 Oak Street, Springfield","12 Oak Street, Springfield"
+Oak Street,phone,+1 555-0100,+1 555-0100
+Oak Street,website,https://example.com/oak,https://example.com/oak
+Oak Street,booking link,https://example.com/book-old (opens a "page not found"),https://example.com/oak/book
+Oak Street,hours Monday to Wednesday,08:00-17:00,08:00-17:00
+Oak Street,hours Thursday,08:00-17:00,09:00-17:00
+Oak Street,hours Friday,08:00-17:00,08:00-17:00
+Oak Street,hours Saturday,10:00-14:00,10:00-14:00
+Oak Street,hours Sunday,Closed,Closed
+Oak Street,special hours 2026-11-26 (Thanksgiving),none set,Closed
+Oak Street,primary category,Furniture repair shop,Furniture repair shop
+Oak Street,additional categories,none,
+Oak Street,description,"Family furniture repair since 1998: chairs, tables, joints and veneer.",
+Oak Street,services,none listed,
+Oak Street,photos outside,3,
+Oak Street,photos inside,0,
+Oak Street,photos of work,12,
+Oak Street,latest photo,2026-06-14,
+Oak Street,latest post,2026-03-02,
+River Road,business name,River Road Furniture Repair,River Road Furniture Repair
+River Road,address,"88 River Road, Springfield","88 River Road, Springfield"
+River Road,phone,+1 555-0142,+1 555-0124
+River Road,website,https://example.com/river,https://example.com/river
+River Road,hours Monday to Friday,09:00-18:00,09:00-18:00
+River Road,hours Saturday,Closed,Closed
+River Road,hours Sunday,Closed,Closed
+River Road,special hours 2026-11-26 (Thanksgiving),Closed,Closed
+River Road,primary category,Furniture repair shop,Furniture repair shop
+River Road,description,none,
+River Road,services,"Drawer repair, Chair regluing, Table refinishing",
+River Road,photos outside,5,
+River Road,photos inside,4,
+River Road,photos of work,7,
+River Road,latest photo,2026-10-30,
+River Road,latest post,2026-11-12,

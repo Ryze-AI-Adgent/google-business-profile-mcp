@@ -1,0 +1,51 @@
+{
+  "skill": "local-seo-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds.",
+  "runs": 3,
+  "should_trigger": [
+    "Do a local SEO audit of my website. Saved pages attached.",
+    "Does my website match my Google Business Profile? The phone on the site looks different.",
+    "Check the LocalBusiness schema on my location pages.",
+    "Are my two location pages too similar? Here is the HTML of both.",
+    "local seo claude skill: audit example.com for my bakery, pages pasted below"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "My Google listing shows the wrong Thursday hours, what else is wrong on the listing?",
+      "similar_because": "Google Business Profile, hours",
+      "right_skill": "gbp-audit"
+    },
+    {
+      "prompt": "Why are three shops above us on Google Maps? Screenshots attached.",
+      "similar_because": "local SEO, map",
+      "right_skill": "map-pack-compare"
+    },
+    {
+      "prompt": "Does ChatGPT know our opening hours?",
+      "similar_because": "local facts",
+      "right_skill": "local-ai-visibility"
+    },
+    {
+      "prompt": "Write a blog post about furniture care for our website.",
+      "similar_because": "website, local business",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, before writing the description; replace with a set from someone who did not read the skill",
+    "prompts": [
+      {
+        "prompt": "our dentist site has a page per town but they're basically the same text, is that a problem? also is our schema ok",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "footer says one phone number, google says another. which matters and what else should match",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "write me 5 google posts for december",
+        "expected": "no trigger"
+      }
+    ]
+  }
+}

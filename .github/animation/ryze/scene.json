@@ -1,0 +1,48 @@
+{
+  "id": "L06",
+  "title": "Business Profile audit",
+  "prompt": "Which listing details need fixing?",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Save observed listing details",
+    "Add owner-confirmed values",
+    "Attach the listing CSV and run the audit"
+  ],
+  "right_steps": [
+    "Connect Business Profile in Ryze",
+    "Ask Claude to compare with confirmed values"
+  ],
+  "left_note": "Owner-confirmed values are needed for comparison.",
+  "right_note": "Illustrative after setup. Same synthetic data shown.",
+  "right_kind": "documented",
+  "result_title": "Four differences across two locations",
+  "rows": [
+    [
+      "Oak Street booking link",
+      "Stale"
+    ],
+    [
+      "River Road phone",
+      "Mismatch"
+    ],
+    [
+      "Unconfirmed fields",
+      "15"
+    ]
+  ],
+  "evidence": "README.md; examples/data/sample-listing.csv; connector/README.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "sample-listing.csv"
+  ],
+  "left_origin": "Saved Business Profile data",
+  "left_target": "Attach listing export",
+  "left_button": "Review local listings",
+  "right_actor": "Ryze AI · Business Profile",
+  "right_state": "Connected in example",
+  "right_button": "Request listing details",
+  "right_progress": "Reading accessible listing fields",
+  "right_done": "Compare against confirmed details"
+}

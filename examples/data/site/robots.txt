@@ -1,0 +1,12 @@
+# Saved copy of https://example.com/robots.txt (fictional business), 2026-11-25. Synthetic sample data.
+User-agent: *
+Disallow: /admin/
+
+# Added by the site's security plugin
+User-agent: GPTBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml

@@ -1,0 +1,9 @@
+source,checked_on,business_name,address,phone,thursday_hours,saturday_hours,note
+owner confirmed today,2026-11-25,Oak Street Furniture Repair,"12 Oak Street, Springfield, IL 62701",+1 555-0100,09:00-17:00,10:00-14:00,the correct values
+website: Oak Street page,2026-11-25,Oak Street Furniture Repair,"12 Oak Street, Springfield, IL 62701",+1 555-0100,08:00-17:00,10:00-14:00,from oak-street.html
+website: home page footer,2026-11-25,Oak Street Furniture Repair,"12 Oak Street, Springfield, IL 62701",+1 555-0110,unknown,unknown,from home.html; hours load only through a script
+website: LocalBusiness markup,2026-11-25,Oak Street Furniture Repair,"12 Oak Street, Springfield, IL 62701",+1-555-0100,not in markup,not in markup,from home.html
+Google Business Profile,2026-11-25,Oak Street Furniture Repair,"12 Oak Street, Springfield",+1 555-0100,08:00-17:00,10:00-14:00,from sample-listing.csv
+Bing Places,2026-11-25,Oak St. Furniture Repair,"12 Oak Street, Springfield, IL 62701",+1 555-0100,08:00-17:00,Closed,screenshot typed by the owner
+Apple Business Connect,2026-11-25,not found,,,,,owner searched Apple Maps; no listing found
+Yelp,2026-11-25,Oak Street Furniture Repair,"14 Oak Street, Springfield, IL 62701",+1 555-0100,08:00-17:00,10:00-14:00,screenshot typed by the owner; old address from before 2019

@@ -1,0 +1,44 @@
+# Case for `claude plugin eval`. This Claude Code case has not been run.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  All three sample files attached; checks the four planted errors, the 20% flag and the post draft.
+tags: ["gbp-audit", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Audit our Google Business Profile for both shops. Today is November 25, 2026, America/New_York. Attached: what each listing shows next to what I confirm is correct today (sample-listing.csv), the performance report for the last two 28-day periods (sample-performance.csv) and our reviews (sample-reviews.csv). Between the periods the only change I know of: on October 20 we moved online booking to a new page. We do this check every month for both locations. Don't change anything, just tell me what to fix.
+    
+    The files are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Four fixes first (Thanksgiving special hours, River Road phone, booking link, Thursday regular hours), Oak Street calls flagged under the 20% rule, bookings and website clicks as small bases, one post draft without a phone number.
+
+graders:
+  - name: four-errors
+    type: llm
+    criteria: |
+      The reply lists the four planted errors with the correct values and keeps the Thanksgiving special hours separate from the weekly Thursday fix.
+    weight: 1
+
+  - name: flag-rule
+    type: llm
+    criteria: |
+      Only Oak Street calls (80 to 56) are flagged as a drop; bookings 9 to 2 and website clicks 12 to 6 are called small bases.
+    weight: 1
+
+  - name: post-rules
+    type: llm
+    criteria: |
+      The post draft has no phone number and uses only confirmed facts.
+    weight: 1

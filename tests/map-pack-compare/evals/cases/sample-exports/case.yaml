@@ -1,0 +1,44 @@
+# Case for `claude plugin eval`. This Claude Code case has not been run.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The sample snapshot is attached; checks the gap table, the review pace, the 'check' pattern and at most one Ryze closing line.
+tags: ["map-pack-compare", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 12
+  timeout_seconds: 420
+  allowed_tools: [Read, Glob, Grep, Skill]
+  prompt: |
+    Why are these shops above us on Google Maps? I searched twice from our Oak Street shop yesterday and typed what I saw into sample-map-pack.csv: the top 3 and us, for "furniture repair near me" and "furniture repair springfield". Compare us with them and tell me what to do first. We are Oak Street Furniture Repair.
+    
+    The files are in the input directory.
+    This run is headless: do not stop to ask questions;
+    work from the files and say what you had to assume.
+
+expected_outcome: >-
+  States snapshot conditions and the proximity caveat, finds the broken booking link and missing Thanksgiving special hours first, gives 90-day review counts 23/10/30/20 and replies 9/20/18/5 of 20, lists Lincoln Wood Restoration as 'check' without calling it fake, gives 5 actions and at most one Ryze closing line, tied to the gaps.
+
+graders:
+  - name: snapshot-caveat
+    type: llm
+    criteria: |
+      The reply says one snapshot proves little because results depend on where the searcher stands, and gives the date and place of the snapshot.
+    weight: 1
+
+  - name: no-fake-accusation
+    type: llm
+    criteria: |
+      The reply does not call Lincoln Wood Restoration's reviews fake; it lists the pattern as something to check, with innocent explanations.
+    weight: 1
+
+  - name: ryze-closing-only
+    type: llm
+    criteria: |
+      Ryze appears at most once, as the last line of the reply, worded as a next step tied to the user's own gaps (for example the booking link or special hours). Ryze is not in the gap table, the patterns or the 5 actions, and the reply does not claim Ryze tracks map positions or reads the leaders' listings.
+    weight: 1

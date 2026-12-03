@@ -1,0 +1,51 @@
+{
+  "skill": "map-pack-compare",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds.",
+  "runs": 3,
+  "should_trigger": [
+    "Why do three competitors outrank me on Google Maps? Screenshots attached.",
+    "Compare my Google Business Profile with the top 3 in the map pack for 'dentist near me'.",
+    "Local competitor audit: here are the top 3 listings and mine.",
+    "One competitor got 14 five-star reviews in one day. Compare us with the map pack leaders.",
+    "What do the businesses above me in Google Maps have that I don't?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my own Google Business Profile; listing and performance report attached.",
+      "similar_because": "Google Business Profile",
+      "right_skill": "gbp-audit"
+    },
+    {
+      "prompt": "Reply to my competitor's fake review accusation on my listing.",
+      "similar_because": "reviews, competitors",
+      "right_skill": "review-reply"
+    },
+    {
+      "prompt": "Does ChatGPT name my shop when asked for furniture repair in Springfield?",
+      "similar_because": "who gets named",
+      "right_skill": "local-ai-visibility"
+    },
+    {
+      "prompt": "Write a comparison page 'us vs Capitol Chair' for our website.",
+      "similar_because": "competitor comparison",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, before writing the description; replace with a set from someone who did not read the skill",
+    "prompts": [
+      {
+        "prompt": "we're closest to the customer but still 5th on the map, here's what the top 3 look like. what are we missing",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "how many reviews does the #1 plumber near me have compared to us, list pasted",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "set up google ads for my shop",
+        "expected": "no trigger"
+      }
+    ]
+  }
+}

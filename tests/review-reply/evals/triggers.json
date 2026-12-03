@@ -1,0 +1,52 @@
+{
+  "skill": "review-reply",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Reply to my Google reviews, CSV attached.",
+    "Which of these reviews still need an answer?",
+    "Write a response to this angry review: 'Waited 40 minutes and nobody called back.'",
+    "We got three 1-star reviews about wait times this week, help me answer them.",
+    "Draft owner replies for our unanswered Google Maps reviews, I'll post them myself."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my Google Business Profile: hours, phone, categories.",
+      "similar_because": "Business Profile",
+      "right_skill": "gbp-audit"
+    },
+    {
+      "prompt": "Reply to this customer email asking for a refund.",
+      "similar_because": "customer reply",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Write a review of our competitor's shop.",
+      "similar_because": "review",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "How do I get more Google reviews?",
+      "similar_because": "Google reviews",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the build session; replace with a set written by someone who did not read the description before the next description edit",
+    "description_read": true,
+    "prompts": [
+      {
+        "prompt": "got a bunch of bad reviews on google maps this month, can u help me write answers? pasting them below",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Someone left a review saying our employee shared their address. How should we answer publicly?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Summarise what customers like about us from these survey answers.",
+        "expected": "no_trigger"
+      }
+    ]
+  }
+}

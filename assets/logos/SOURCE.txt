@@ -1,0 +1,2 @@
+Source: npm package simple-icons@16.38.1 (CC0-1.0), icons/<slug>.svg; colour = brand hex from data/simple-icons.json. Brand marks remain trademarks of their owners.
+googlebusinessprofile.svg (and tiles/googlebusinessprofile.svg): npm package simple-icons@12.4.0 (CC0-1.0), icons/googlemybusiness.svg ("Google My Business", hex 4285F4). The icon was removed from simple-icons in 13.0.0; 12.4.0 is the last version that has it, and there is no googlebusinessprofile slug. Brand mark remains a trademark of Google.
